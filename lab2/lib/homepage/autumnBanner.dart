@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../commom/dots.dart';
+import '../common/dots.dart';
+import '../data/models/home/hero_banner.dart';
 import '../resources/app_text_styles.dart';
 
 class AutumnBanner extends StatelessWidget {
-  const AutumnBanner({super.key});
+  final HeroBanner banner;
+
+  const AutumnBanner({super.key, required this.banner});
 
   @override
   Widget build(BuildContext context) {
@@ -17,23 +20,31 @@ class AutumnBanner extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(
-              'assets/images/autumncollection.png',
+            Image.network(
+              banner.imageUrl,
               fit: BoxFit.cover,
+              loadingBuilder: (context, child, progress) => progress == null
+                  ? child
+                  : const Center(child: CircularProgressIndicator()),
+              errorBuilder: (context, error, stack) =>
+              const Center(child: Icon(Icons.broken_image)),
             ),
             Positioned(
                 left: 220,
                 top: 20,
                 child: Text(
-                    'Autumn\nCollection\n2021',
+                    banner.title.replaceAll(' ', '\n'),
                     style: AppTextStyles.autumnBannerStyle,
                 )
             ),
-            const Positioned(
+            Positioned(
               left: 0,
               right: 0,
               bottom: 8,
-              child: Dots(),
+              child: Dots(
+                count: banner.slides,
+                activeIndex: banner.activeSlide,
+              ),
             ),
           ],
         ),

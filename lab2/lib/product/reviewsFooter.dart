@@ -3,13 +3,15 @@ import 'package:flutter/material.dart';
 import '../resources/app_text_styles.dart';
 
 class ReviewsFooter extends StatelessWidget {
-  const ReviewsFooter({super.key});
+  final int reviewCount;
+
+  const ReviewsFooter({super.key, required this.reviewCount});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text('47 Reviews', style: AppTextStyles.reviewsFooterStyle),
+        Text('$reviewCount Reviews', style: AppTextStyles.reviewsFooterStyle),
         const Spacer(),
         Text('WRITE A REVIEW', style: AppTextStyles.reviewsFooterStyle),
         const SizedBox(width: 6),

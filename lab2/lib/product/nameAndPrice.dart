@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 
 class NameAndPrice extends StatelessWidget{
-  const NameAndPrice({super.key});
+  final String name;
+  final String price;
+
+  const NameAndPrice({super.key, required this.name, required this.price});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          'Sportwear Set',
+        Expanded(
+        child: Text(
+          name,
           style: TextStyle(
               fontSize: 18,
               fontFamily: 'GoogleSans',
@@ -17,8 +21,10 @@ class NameAndPrice extends StatelessWidget{
               color: Color(0xFF1D1F22)
           ),
         ),
+        ),
+        const SizedBox(width: 8),
         Text(
-          '\$ 80.00',
+          price,
           style: TextStyle(
               fontSize: 26,
               fontFamily: 'GoogleSans',

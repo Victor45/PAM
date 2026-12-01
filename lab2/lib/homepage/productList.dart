@@ -1,50 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:lab2/data/models/home/feature_product.dart';
 
-import '../models/productCard.dart';
+import '../widget_models/productCard.dart';
 import '../product/product.dart';
 
 class ProductList extends StatelessWidget {
-  const ProductList({super.key});
+  final List<FeatureProduct> products;
+
+  const ProductList({super.key, required this.products});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => ProductPage()),
-        );
-      },
-      child: SizedBox(
-        height: 227,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.only(left: 32),
-          children: const [
-            ProductCard(
-              image: 'assets/images/sweater.png',
-              name: 'Turtleneck Sweater',
-              price: '\$ 39.99',
+    return SizedBox(
+      height: 227,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(left: 32),
+        itemCount: products.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 16),
+        itemBuilder: (context, index) {
+          final product = products[index];
+          return ProductCard(
+            imageUrl: product.imageUrl,
+            name: product.name,
+            price: '${product.currency} ${product.price.toStringAsFixed(2)}',
+            //price: formatPrice(product.price, product.currency),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => ProductPage(productId: product.id,)),
             ),
-            SizedBox(width: 16),
-            ProductCard(
-              image: 'assets/images/dress.png',
-              name: 'Long Sleeve Dress',
-              price: '\$ 45.00',
-            ),
-            SizedBox(width: 16),
-            ProductCard(
-              image: 'assets/images/pants.png',
-              name: 'Sportwear Set',
-              price: '\$ 80.00',
-            ),
-            ProductCard(
-              image: 'assets/images/elegant_dress.png',
-              name: 'Elegant Dress',
-              price: '\$ 75.00',
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

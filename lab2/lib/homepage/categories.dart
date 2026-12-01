@@ -1,28 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:lab2/data/models/home/category.dart';
 
-import '../models/categoryItem.dart';
+import '../widget_models/categoryItem.dart';
 
 class Categories extends StatelessWidget {
-  const Categories({super.key});
+  final List<Category> categories;
+  final String selectedId;
+  final ValueChanged<String> onSelected;
+
+  const Categories({
+    super.key,
+    required this.categories,
+    required this.selectedId,
+    required this.onSelected
+  });
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CategoryItem(
-          icon: 'assets/icons/Women_sign.png',
-          label: 'Women',
-          selected: true,
-        ),
-        CategoryItem(icon: 'assets/icons/Men_sign.png', label: 'Men'),
-        CategoryItem(
-          icon: 'assets/icons/Accessories.png',
-          label: 'Accessories',
-        ),
-        CategoryItem(icon: 'assets/icons/Beauty.png', label: 'Beauty'),
-      ],
+      children: categories
+          .map(
+            (c) => CategoryItem(
+              iconUrl: c.iconUrl,
+              label: c.name,
+              selected: c.id == selectedId,
+              onTap: () => onSelected(c.id),
+            ),
+          )
+          .toList(),
     );
   }
 }

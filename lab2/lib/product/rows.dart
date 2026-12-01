@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lab2/data/models/product/rating_breakdown.dart';
 
 const _green = Color(0xFF4F8F7A);
 
-List<Widget> ratingRows() {
-  const data = [
-    [5, 0.80, '80%'],
-    [4, 0.12, '12%'],
-    [3, 0.05, '5%'],
-    [2, 0.03, '3%'],
-    [1, 0.0, '0%'],
-  ];
-
-  return data.map((d) {
+List<Widget> ratingRows(List<RatingBreakdown> breakdown) {
+  return breakdown.map((item) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child:Row(
@@ -19,7 +12,7 @@ List<Widget> ratingRows() {
           SizedBox(
             width: 14,
             child: Text(
-              '${d[0]}',
+              '${item.stars}',
               style: const TextStyle(
                   fontSize: 12,
                   fontFamily: 'GoogleSans',
@@ -33,7 +26,7 @@ List<Widget> ratingRows() {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
-                value: d[1] as double,
+                value: item.percentage / 100,
                 minHeight: 4,
                 backgroundColor: const Color(0xFFF1F1F1),
                 valueColor: const AlwaysStoppedAnimation(_green),
@@ -44,7 +37,7 @@ List<Widget> ratingRows() {
           SizedBox(
             width: 32,
             child: Text(
-              d[2] as String,
+              '${item.percentage}%',
               textAlign: TextAlign.right,
               style: const TextStyle(
                   fontSize: 12,

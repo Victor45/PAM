@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lab2/resources/app_colors.dart';
 import 'package:lab2/resources/app_text_styles.dart';
 
 class CategoryItem extends StatelessWidget {
-  final String icon;
+  final String iconUrl;
   final String label;
   final bool selected;
+  final VoidCallback? onTap;
 
   const CategoryItem({
     super.key,
-    required this.icon,
+    required this.iconUrl,
     required this.label,
     this.selected = false,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return GestureDetector(
+      onTap: onTap,
+    behavior: HitTestBehavior.opaque,
+    child: SizedBox(
       height: 60,
       child: Column(
         children: [
@@ -45,12 +51,15 @@ class CategoryItem extends StatelessWidget {
                         ? AppColors.brownColor
                         : const Color(0xFFF3F3F3),
                   ),
-                  child: Image.asset(
-                    icon,
+                  child: SvgPicture.network(
+                    iconUrl,
                     fit: BoxFit.contain,
-                    color: selected
+                    colorFilter: ColorFilter.mode(
+                      selected
                         ? Colors.white
                         : AppColors.categoryIconGreyColor,
+                      BlendMode.srcIn
+                    ),
                   ),
                 ),
               ],
@@ -68,6 +77,7 @@ class CategoryItem extends StatelessWidget {
           ),
         ],
       ),
+    )
     );
   }
 }

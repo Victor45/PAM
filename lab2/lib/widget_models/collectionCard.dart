@@ -6,7 +6,7 @@ class CollectionCard extends StatelessWidget {
   final double height;
   final String subtitle;
   final String title;
-  final String image;
+  final String imageUrl;
   final double imageHeight;
   final double circleSize;
   final bool isTitleBold;
@@ -16,7 +16,7 @@ class CollectionCard extends StatelessWidget {
     required this.height,
     required this.subtitle,
     required this.title,
-    required this.image,
+    required this.imageUrl,
     required this.imageHeight,
     required this.circleSize,
     this.isTitleBold = false,
@@ -45,7 +45,11 @@ class CollectionCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(width: 0.8, height: 12, color: AppColors.partyBannerTextColor),
+                    Container(
+                      width: 0.8,
+                      height: 12,
+                      color: AppColors.partyBannerTextColor,
+                    ),
                     const SizedBox(width: 6),
                     Padding(
                       padding: EdgeInsetsGeometry.only(top: 0.54),
@@ -68,7 +72,9 @@ class CollectionCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: isTitleBold ? FontWeight.w500 : FontWeight.w300,
-                    color: isTitleBold ? Color(0xFF353945) : AppColors.partyBannerTextColor,
+                    color: isTitleBold
+                        ? Color(0xFF353945)
+                        : AppColors.partyBannerTextColor,
                   ),
                 ),
               ],
@@ -88,8 +94,26 @@ class CollectionCard extends StatelessWidget {
           ),
           Positioned(
             right: 16,
-            bottom: 0,
-            child: Image.asset(image, height: imageHeight),
+            top: (height - imageHeight) / 2,
+            //bottom: 0,
+            child: Image.network(
+              imageUrl,
+              height: imageHeight,
+              width: imageHeight * 0.6,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, progress) => progress == null
+                  ? child
+                  : SizedBox(
+                      height: imageHeight,
+                      width: imageHeight * 0.6,
+                      child: const Center(child: CircularProgressIndicator()),
+                    ),
+              errorBuilder: (context, error, stack) => SizedBox(
+                height: imageHeight,
+                width: imageHeight * 0.6,
+                child: const Icon(Icons.broken_image),
+              ),
+            ),
           ),
         ],
       ),

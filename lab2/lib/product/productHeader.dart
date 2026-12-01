@@ -1,11 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:lab2/data/models/product/product.dart';
 
-import '../commom/dots.dart';
-import '../models/roundButton.dart';
+import '../common/dots.dart';
+import '../widget_models/roundButton.dart';
 import '../resources/app_colors.dart';
 
-class ProductHeader extends StatelessWidget {
-  const ProductHeader({super.key});
+class ProductHeader extends StatefulWidget {
+  final List<String> imageUrls;
+  final bool isFavorite;
+  final VoidCallback onFavorite;
+
+  const ProductHeader({
+    super.key,
+    required this.imageUrls,
+    required this.isFavorite,
+    required this.onFavorite,
+  });
+
+  @override
+  State<ProductHeader> createState() => _ProductHeaderState();
+}
+
+class _ProductHeaderState extends State<ProductHeader> {
+  int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -14,29 +31,21 @@ class ProductHeader extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          Positioned(
-            top: 60,
-            left: 10,
-            right: 0,
-            child: Container(
-              width: 234,
-              height: 234,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFBECE6),
-                shape: BoxShape.circle,
+          Positioned.fill(
+            child: PageView.builder(
+              itemCount: widget.imageUrls.length,
+              onPageChanged: (index) => setState(() => _currentIndex = index),
+              itemBuilder: (context, index) => Image.network(
+              widget.imageUrls[index],
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, progress) => progress == null
+                  ? child
+                  : const Center(child: CircularProgressIndicator()),
+              errorBuilder: (context, error, stack) =>
+              const Center(child: Icon(Icons.broken_image)),
               ),
             ),
           ),
-          Positioned(
-            top: 0,
-            left: 20,
-            right: 0,
-              child: Image.asset(
-                'assets/images/girl.png',
-                height: 531,
-                fit: BoxFit.fitHeight,
-              ),
-            ),
             Positioned(
             left: 32,
             top: 16,
@@ -52,16 +61,16 @@ class ProductHeader extends StatelessWidget {
             right: 32,
             top: 16,
             child: RoundButton(
-                icon: Icons.favorite,
+                icon: widget.isFavorite ? Icons.favorite : Icons.favorite_border,
                 color: AppColors.heartColor,
-              onPressed: () {},
+              onPressed: widget.onFavorite,
             ),
           ),
           Positioned(
             left: 0,
             right: 0,
             bottom: 12,
-              child: Dots(color: AppColors.brownColor),
+            child: Dots(count: widget.imageUrls.length, activeIndex: _currentIndex, color: AppColors.brownColor),
           ),
         ],
       ),

@@ -1,11 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:lab2/models/colorOption.dart';
-import 'package:lab2/models/sizeOption.dart';
+import 'package:lab2/data/models/product/color_variant.dart';
+import 'package:lab2/widget_models/colorOption.dart';
+import 'package:lab2/widget_models/sizeOption.dart';
 
 import '../resources/app_text_styles.dart';
 
-class ColorSizeSection extends StatelessWidget{
-  const ColorSizeSection({super.key});
+class ColorSizeSection extends StatelessWidget {
+  final List<ColorVariant> colors;
+  final String selectedColorId;
+  final ValueChanged<String> onColorSelected;
+  final List<String> sizes;
+  final Map<String, bool> sizeAvailability;
+  final String selectedSize;
+  final ValueChanged<String> onSizeSelected;
+
+  const ColorSizeSection({
+    super.key,
+    required this.colors,
+    required this.selectedColorId,
+    required this.onColorSelected,
+    required this.sizes,
+    required this.sizeAvailability,
+    required this.selectedSize,
+    required this.onSizeSelected,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,18 +34,18 @@ class ColorSizeSection extends StatelessWidget{
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Color',
-                style: AppTextStyles.colorSizeStyle,
-              ),
+              Text('Color', style: AppTextStyles.colorSizeStyle),
               const SizedBox(height: 16),
               Row(
                 children: [
-                  ColorOption(color: Color(0xFFE7C0A7), isSelected: true),
-                  const SizedBox(width: 12),
-                  ColorOption(color: Colors.black),
-                  const SizedBox(width: 12),
-                  ColorOption(color: Color(0xFFEE6969))
+                  for (int i = 0; i < colors.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 12),
+                    ColorOption(
+                      color: colors[i].color,
+                      isSelected: colors[i].id == selectedColorId,
+                      onTap: () => onColorSelected(colors[i].id),
+                    ),
+                  ],
                 ],
               ),
             ],
@@ -36,22 +54,23 @@ class ColorSizeSection extends StatelessWidget{
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-                'Size',
-                style: AppTextStyles.colorSizeStyle,
-            ),
+            Text('Size', style: AppTextStyles.colorSizeStyle),
             const SizedBox(height: 16),
             Row(
               children: [
-                SizeOption(size: 'S'),
-                const SizedBox(width: 8),
-                SizeOption(size: 'M'),
-                const SizedBox(width: 8),
-                SizeOption(size: 'L', isSelected: true),
+                for (int i = 0; i < sizes.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  SizeOption(
+                    size: sizes[i],
+                    isSelected: sizes[i] == selectedSize,
+                    isAvailable: sizeAvailability[sizes[i]] ?? false,
+                    onTap: () => onSizeSelected(sizes[i]),
+                  ),
+                ],
               ],
             ),
           ],
-        )
+        ),
       ],
     );
   }

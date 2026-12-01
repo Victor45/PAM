@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:lab2/common/star_row.dart';
 import 'package:lab2/resources/app_text_styles.dart';
 
 import '../resources/app_colors.dart';
 
 class ReviewCard extends StatelessWidget{
-  final String avatar;
+  final String avatarUrl;
   final String name;
+  final double rating;
   final String time;
   final String text;
 
   const ReviewCard({
     super.key,
-    required this.avatar,
+    required this.avatarUrl,
     required this.name,
+    required this.rating,
     required this.time,
     required this.text,
 });
@@ -27,7 +30,8 @@ class ReviewCard extends StatelessWidget{
           children: [
             CircleAvatar(
               radius: 20,
-              backgroundImage: AssetImage(avatar),
+              backgroundImage: NetworkImage(avatarUrl),
+              onBackgroundImageError: (_, __) {},
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -41,15 +45,7 @@ class ReviewCard extends StatelessWidget{
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Icon(Icons.star, size: 14, color: AppColors.greenColor),
-                      Icon(Icons.star, size: 14, color: AppColors.greenColor),
-                      Icon(Icons.star, size: 14, color: AppColors.greenColor),
-                      Icon(Icons.star, size: 14, color: AppColors.greenColor),
-                      Icon(Icons.star, size: 14, color: AppColors.greenColor),
-                    ],
-                  ),
+                  StarRow(rating: rating, size: 14),
                 ],
               ),
             ),

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lab2/cubit/home/home_cubit.dart';
+import 'package:lab2/data/repositories/store_repository.dart';
 import 'package:lab2/product/product.dart';
 import 'homepage/homepage.dart';
 
@@ -12,14 +15,29 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'GemStore',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: Colors.white,
+    return BlocProvider(
+      create: (_) => HomeCubit(StoreRepository())..loadHome(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'GemStore',
+        theme: ThemeData(
+          useMaterial3: true,
+          scaffoldBackgroundColor: Colors.white,
+        ),
+        home: const HomePage(),
       ),
-      home: const HomePage(),
     );
   }
+  // @override
+  // Widget build(BuildContext context) {
+  //   return MaterialApp(
+  //     debugShowCheckedModeBanner: false,
+  //     title: 'GemStore',
+  //     theme: ThemeData(
+  //       useMaterial3: true,
+  //       scaffoldBackgroundColor: Colors.white,
+  //     ),
+  //     home: const HomePage(),
+  //   );
+  // }
 }

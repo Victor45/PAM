@@ -1,35 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:lab2/data/models/product/product.dart';
+import 'package:lab2/data/models/product/similar_product.dart';
+import 'package:lab2/product/product.dart';
 
-import '../models/productCard.dart';
+import '../widget_models/productCard.dart';
 
 class SimilarList extends StatelessWidget {
-  const SimilarList({super.key});
+  final List<SimilarProduct> products;
+
+  const SimilarList({super.key, required this.products});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 227,
-      child: ListView(
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        children: const [
-          ProductCard(
-            image: 'assets/images/crop_hoodie.png',
-            name: 'Rise Crop Hoodie',
-            price: '\$ 43.00',
-          ),
-          SizedBox(width: 16),
-          ProductCard(
-            image: 'assets/images/crop_top.png',
-            name: 'Gym Crop Top',
-            price: '\$ 39.99',
-          ),
-          SizedBox(width: 16),
-          ProductCard(
-            image: 'assets/images/sweatshirt.png',
-            name: 'Sport Sweatshirt',
-            price: '\$ 47.99',
-          ),
-        ],
+        itemCount: products.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 16),
+        itemBuilder: (context, index){
+          final product = products[index];
+          return ProductCard(
+            imageUrl: product.imageUrl,
+            name: product.name,
+            price: '${product.currency} ${product.price.toStringAsFixed(2)}',
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ProductPage(productId: product.id),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
